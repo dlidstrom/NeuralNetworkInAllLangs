@@ -129,3 +129,19 @@ jobs:
       - name: Tests
         working-directory: Zig
         run: bats test.bats
+
+  cobol:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo npm install -g bats
+        sudo apt-get update
+        sudo apt-get install -y gnucobol
+
+    - name: Tests
+      working-directory: COBOL
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
