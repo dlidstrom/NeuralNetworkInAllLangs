@@ -34,7 +34,9 @@ jobs:
 
     - name: Tests
       working-directory: Rust
-      run: bats test.bats
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
 
   csharp:
     runs-on: ubuntu-latest

@@ -16,6 +16,7 @@
 
 🔥 Latest news
 
+- added digit recognition to Rust (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
@@ -299,7 +300,7 @@ This is the current status of the implementations available. We follow a maturit
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | C# | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom) |
 | COBOL | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
-| Rust | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
+| Rust | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom), [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C++ | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
