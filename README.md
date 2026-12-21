@@ -17,6 +17,7 @@
 🔥 Latest news
 
 - added x86-64 assembly implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
+- added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
 - fixed C compilation in Linux (thanks [@LordMhri](https://github.com/LordMhri)!)
@@ -298,6 +299,7 @@ This is the current status of the implementations available. We follow a maturit
 | Language | Level 0 | Level 1 | Level 2 | Level 3 | Level 4 | Contributor |
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | C# | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom) |
+| COBOL | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | x86-64 Assembly | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | Rust | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
