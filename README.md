@@ -16,7 +16,7 @@
 
 🔥 Latest news
 
-- added digit recognition to Rust (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
+- added digit recognition to Rust ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
