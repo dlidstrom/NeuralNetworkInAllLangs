@@ -16,6 +16,7 @@
 
 🔥 Latest news
 
+- added x86-64 assembly implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
@@ -299,6 +300,7 @@ This is the current status of the implementations available. We follow a maturit
 |---|:---:|:---:|:---:|:---:|:---:|---|
 | C# | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom) |
 | COBOL | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
+| x86-64 Assembly | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | Rust | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C++ | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
