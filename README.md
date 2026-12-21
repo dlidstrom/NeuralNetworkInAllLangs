@@ -16,7 +16,7 @@
 
 🔥 Latest news
 
-- added x86-64 assembly implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
+- added x86-64 assembly implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
