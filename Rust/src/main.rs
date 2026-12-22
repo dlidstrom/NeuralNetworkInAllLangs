@@ -4,6 +4,7 @@
 */
 
 mod neural;
+mod semeion;
 
 use neural::*;
 
@@ -15,6 +16,12 @@ fn or(i: i32, j: i32) -> i32 { i | j }
 fn nor(i: i32, j: i32) -> i32 { 1 - or(i, j) }
 
 fn main() {
+    let args: Vec<String> = std::env::args().collect();
+    if args.get(1).map(String::as_str) == Some("--semeion") {
+        semeion::main(&args[2..]);
+        return;
+    }
+
     let mut r = neural::rnd::Rnd::new();
     let mut trainer = Trainer::new(2, 2, 6, &mut r);
 
