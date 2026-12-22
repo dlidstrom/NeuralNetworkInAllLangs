@@ -16,7 +16,9 @@
 
 🔥 Latest news
 
-- added FORTRAN 66 implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
+- added FORTRAN 66 implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
+- added digit recognition to Rust ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
+- added x86-64 assembly implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added Zig implementation (thanks [@Rojuinex](https://github.com/Rojuinex)!)
 - added Java implementation ([@dlidstrom](https://github.com/dlidstrom))
@@ -301,7 +303,8 @@ This is the current status of the implementations available. We follow a maturit
 | C# | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom) |
 | COBOL | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | FORTRAN 66 | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
-| Rust | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
+| x86-64 Assembly | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
+| Rust | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom), [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C++ | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
