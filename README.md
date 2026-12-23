@@ -19,7 +19,7 @@
 
 🔥 Latest news
 
-- added FORTRAN 66 implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
+- added FORTRAN 66 implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added digit recognition to Rust (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added x86-64 assembly implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added COBOL implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
