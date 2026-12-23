@@ -71,12 +71,12 @@ jobs:
       run: bats test.bats
 
   c:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
     - name: Setup
       run: |
-        brew install bats-core
+        sudo npm install -g bats
 
     - name: Tests
       working-directory: C
