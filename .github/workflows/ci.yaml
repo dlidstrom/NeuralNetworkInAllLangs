@@ -163,3 +163,19 @@ jobs:
       run: |
         bunzip2 ../semeion.data.bz2
         bats test.bats
+
+  fortran:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo npm install -g bats
+        sudo apt-get update
+        sudo apt-get install -y gfortran
+
+    - name: Tests
+      working-directory: FORTRAN
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
