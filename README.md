@@ -19,6 +19,7 @@
 
 🔥 Latest news
 
+- added HolyC implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added EDSAC implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added FORTRAN 66 implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added digit recognition to Rust (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
@@ -309,6 +310,7 @@ This is the current status of the implementations available. We follow a maturit
 | FORTRAN 66 | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | x86-64 Assembly | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | Rust | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom), [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
+| HolyC | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C++ | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
