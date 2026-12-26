@@ -179,3 +179,15 @@ jobs:
       run: |
         bunzip2 ../semeion.data.bz2
         bats test.bats
+
+  edsac:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo npm install -g bats
+
+    - name: Tests
+      working-directory: EDSAC
+      run: bats test.bats

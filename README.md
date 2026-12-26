@@ -19,6 +19,7 @@
 
 🔥 Latest news
 
+- added EDSAC implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added FORTRAN 66 implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added digit recognition to Rust (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
 - added x86-64 assembly implementation (thanks [@HorseyofCoursey](https://github.com/HorseyofCoursey)!)
@@ -314,6 +315,7 @@ This is the current status of the implementations available. We follow a maturit
 | Go | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | Java | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | Zig | ⭐️ | ⭐️ | ⭐️ | | | [@Rojuinex](https://github.com/Rojuinex) |
+| EDSAC | ⭐️ | ⭐️ | ⭐️ | | | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | Kotlin | ⭐️ | ⭐️ | | | | [@dlidstrom](https://github.com/dlidstrom) |
 | Python | ⭐️ | | | | | [@dlidstrom](https://github.com/dlidstrom) |
 
