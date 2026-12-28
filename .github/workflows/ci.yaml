@@ -205,3 +205,18 @@ jobs:
       run: |
         bunzip2 ../semeion.data.bz2
         bats test.bats
+
+  arm64:
+    runs-on: ubuntu-24.04-arm
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y bats
+
+    - name: Tests
+      working-directory: ARM64
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
