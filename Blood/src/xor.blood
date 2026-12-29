@@ -1,0 +1,54 @@
+// Licensed under the MIT License.
+//
+// Teaches a network XOR, XNOR, OR, AND, NOR and NAND.
+namespace neural.xor
+
+/// Each value like " %9.6f", then a newline.
+fn push_row(mut s: str, values: [f64]) {
+    for v in values {
+        s.push(" ")
+        s.push(neural.fixed(v, 9, 6))
+    }
+    s.push("\n")
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let iters: u64 = 4000
+    let inputs: Vec<f64> = [0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 1.0, 1.0]
+    // XOR XNOR OR AND NOR NAND
+    let outputs: Vec<f64> = [
+        0.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+        1.0, 0.0, 1.0, 0.0, 0.0, 1.0,
+        1.0, 0.0, 1.0, 0.0, 0.0, 1.0,
+        0.0, 1.0, 1.0, 1.0, 0.0, 0.0,
+    ]
+    let rand = neural.Rand {}
+    let n = neural.Network.new(2, 2, 6, mut rand)
+    for i in 0..iters {
+        let k = i % 4
+        neural.train(mut n, inputs.view_of()[k * 2..k * 2 + 2], outputs.view_of()[k * 6..k * 6 + 6], 1.0)
+    }
+
+    let s = "Result after $iters iterations\n"
+    s.push("        XOR  XNOR    OR   AND   NOR  NAND\n")
+    for k in 0..4 {
+        let input = inputs.view_of()[k * 2..k * 2 + 2]
+        neural.predict(mut n, input)
+        s.push("${neural.fixed(input[0], 0, 0)},${neural.fixed(input[1], 0, 0)} =")
+        for v in n.output {
+            s.push(" ${neural.fixed(v, 0, 3)}")
+        }
+        s.push("\n")
+    }
+    s.push("weights hidden:\n")
+    push_row(mut s, n.weights_hidden.view_of()[0..2])
+    push_row(mut s, n.weights_hidden.view_of()[2..4])
+    s.push("biases hidden:\n")
+    push_row(mut s, n.biases_hidden)
+    s.push("weights output:\n")
+    push_row(mut s, n.weights_output.view_of()[0..6])
+    push_row(mut s, n.weights_output.view_of()[6..12])
+    s.push("biases output:\n")
+    push_row(mut s, n.biases_output)
+    std.sys.Stdio.write_out(s)?
+}

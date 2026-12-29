@@ -1,0 +1,125 @@
+// Licensed under the MIT License.
+//
+// The network, its trainer and the random numbers all the implementations
+// share. The arithmetic follows C/neural.c term by term.
+namespace neural
+
+/// Park-Miller, with the product cut to 32 bits as C's uint32_t does.
+/// Not a copy type: a copy would hand out the same numbers again.
+pub struct Rand {
+    pub state: u64 = 1
+}
+
+pub fn Rand.next(mut r: Rand) -> f64 {
+    r.state = ((r.state * 16807) & 0xFFFFFFFF) % 2147483647
+    r.state.to_f64() / 2147483647.0
+}
+
+pub struct Network {
+    pub n_inputs: u64
+    pub n_hidden: u64
+    pub n_outputs: u64
+    pub weights_hidden: Vec<f64>
+    pub biases_hidden: Vec<f64>
+    pub weights_output: Vec<f64>
+    pub biases_output: Vec<f64>
+    pub hidden: Vec<f64>
+    pub output: Vec<f64>
+    pub grad_hidden: Vec<f64>
+    pub grad_output: Vec<f64>
+}
+
+/// A network with random weights and zero biases.
+pub fn Network.new(n_inputs: u64, n_hidden: u64, n_outputs: u64, mut rand: Rand) -> Network {
+    let n = Network {
+        n_inputs: n_inputs,
+        n_hidden: n_hidden,
+        n_outputs: n_outputs,
+        weights_hidden: Vec.filled(n_inputs * n_hidden, 0.0),
+        biases_hidden: Vec.filled(n_hidden, 0.0),
+        weights_output: Vec.filled(n_hidden * n_outputs, 0.0),
+        biases_output: Vec.filled(n_outputs, 0.0),
+        hidden: Vec.filled(n_hidden, 0.0),
+        output: Vec.filled(n_outputs, 0.0),
+        grad_hidden: Vec.filled(n_hidden, 0.0),
+        grad_output: Vec.filled(n_outputs, 0.0),
+    }
+    for i in 0..n_inputs * n_hidden {
+        n.weights_hidden[i] = rand.next() - 0.5
+    }
+    for i in 0..n_hidden * n_outputs {
+        n.weights_output[i] = rand.next() - 0.5
+    }
+    n
+}
+
+fn sigmoid(f: f64) -> f64 {
+    1.0 / (1.0 + (-f).exp())
+}
+
+fn sigmoid_prim(f: f64) -> f64 {
+    f * (1.0 - f)
+}
+
+/// Fills `output` (and `hidden`) for one input.
+pub fn predict(mut n: Network, input: [f64]) {
+    for c in 0..n.n_hidden {
+        let sum: f64 = 0.0
+        for r in 0..n.n_inputs {
+            sum += input[r] * n.weights_hidden[r * n.n_hidden + c]
+        }
+        n.hidden[c] = sigmoid(sum + n.biases_hidden[c])
+    }
+    for c in 0..n.n_outputs {
+        let sum: f64 = 0.0
+        for r in 0..n.n_hidden {
+            sum += n.hidden[r] * n.weights_output[r * n.n_outputs + c]
+        }
+        n.output[c] = sigmoid(sum + n.biases_output[c])
+    }
+}
+
+/// One step of backpropagation towards the targets `y`.
+pub fn train(mut n: Network, input: [f64], y: [f64], lr: f64) {
+    predict(mut n, input)
+    for c in 0..n.n_outputs {
+        n.grad_output[c] = (n.output[c] - y[c]) * sigmoid_prim(n.output[c])
+    }
+    for r in 0..n.n_hidden {
+        let sum: f64 = 0.0
+        for c in 0..n.n_outputs {
+            sum += n.grad_output[c] * n.weights_output[r * n.n_outputs + c]
+        }
+        n.grad_hidden[r] = sum * sigmoid_prim(n.hidden[r])
+    }
+    for r in 0..n.n_hidden {
+        for c in 0..n.n_outputs {
+            n.weights_output[r * n.n_outputs + c] -= lr * n.grad_output[c] * n.hidden[r]
+        }
+    }
+    for r in 0..n.n_inputs {
+        for c in 0..n.n_hidden {
+            n.weights_hidden[r * n.n_hidden + c] -= lr * n.grad_hidden[c] * input[r]
+        }
+    }
+    for c in 0..n.n_outputs {
+        n.biases_output[c] -= lr * n.grad_output[c]
+    }
+    for c in 0..n.n_hidden {
+        n.biases_hidden[c] -= lr * n.grad_hidden[c]
+    }
+}
+
+/// `x` with `decimals` digits, padded on the left to `width`, like C's
+/// "%*.*f": the exact binary value, rounded with ties to even.
+pub fn fixed(x: f64, width: u64, decimals: u64) -> str {
+    let digits = std.text.fmt_f64_fixed_ties_even(x, decimals)
+    let out = ""
+    let length = digits.len()
+    while length < width {
+        out.push(" ")
+        length += 1
+    }
+    out.push(digits)
+    out
+}

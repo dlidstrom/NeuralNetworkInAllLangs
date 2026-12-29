@@ -1,0 +1,5 @@
+Package {
+    name: "neural"
+    version: "0.1.0"
+    entry: "neural.xor.main"
+}
