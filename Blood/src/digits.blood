@@ -1,0 +1,160 @@
+// Licensed under the MIT License.
+//
+// Learns to recognize the Semeion handwritten digits.
+// Usage: digits <file> <hidden neurons> <epochs> <learning rate>
+namespace neural.digits
+
+const N_INPUTS: u64 = 256
+const N_OUTPUTS: u64 = 10
+const ITEM_SIZE: u64 = 266
+const USAGE: str = "Usage: digits <file> <hidden neurons> <epochs> <learning rate>"
+const BAD_DATA: str = "The file does not look like Semeion data"
+
+/// The items, each 256 pixels and then 10 targets, and the order to visit them in.
+struct Data {
+    items: Vec<f64>
+    order: Vec<u64>
+}
+
+fn Data.len(d: Data) -> u64 {
+    d.order.len()
+}
+
+fn Data.item(d: Data, i: u64) -> [f64] {
+    let start = d.order[i] * ITEM_SIZE
+    d.items.view_of()[start..start + ITEM_SIZE]
+}
+
+/// Reads the values, separated by spaces or line breaks.
+fn read_items(text: str) -> Data fails { std.Malformed } {
+    let items: Vec<f64> = []
+    for line in text.lines() {
+        for word in line.split(" ") {
+            let value = word.trim()
+            if !value.is_empty() {
+                items.push(std.num.parse_f64(value)?)
+            }
+        }
+    }
+    let count = items.len() / ITEM_SIZE
+    if count == 0 || count * ITEM_SIZE != items.len() {
+        fail std.Malformed { at: 0 }
+    }
+    let order: Vec<u64> = []
+    for i in 0..count {
+        order.push(i)
+    }
+    Data { items: items, order: order }
+}
+
+/// Shuffles the item order, as the other implementations do.
+fn shuffle(mut d: Data, mut rand: neural.Rand) {
+    let count = d.len()
+    for i in 0..count {
+        let j = (rand.next() * count.to_f64()).to_u64()
+        let swap = d.order[i]
+        d.order[i] = d.order[j]
+        d.order[j] = swap
+    }
+}
+
+/// The index of the largest value, the last one on a tie.
+fn argmax(values: [f64]) -> u64 {
+    let best: u64 = 0
+    for i in 1..N_OUTPUTS {
+        if values[i] >= values[best] {
+            best = i
+        }
+    }
+    best
+}
+
+fn accuracy(mut n: neural.Network, d: Data) -> str {
+    let correct: u64 = 0
+    let confidence: f64 = 0.0
+    for i in 0..d.len() {
+        let item = d.item(i)
+        neural.predict(mut n, item)
+        let predicted = argmax(n.output)
+        confidence += n.output[predicted]
+        if predicted == argmax(item[N_INPUTS..ITEM_SIZE]) {
+            correct += 1
+        }
+    }
+    let count = d.len()
+    let percent = neural.fixed(correct.to_f64() / count.to_f64() * 100.0, 0, 3)
+    let average = neural.fixed(confidence / count.to_f64() * 100.0, 0, 3)
+    "accuracy: $percent % ($correct/$count), avg confidence: $average %\n"
+}
+
+/// The number that makes up all of `text`, if it is one.
+fn number(text: str) -> Option<f64> {
+    let parsed = try std.num.parse_f64(text)
+    parsed.ok()
+}
+
+/// Prints the message, and gives the exit status for a failed run.
+fn say(text: str) -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out("$text\n")?
+    1
+}
+
+fn run() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() != 4 {
+        return say(USAGE)?
+    }
+    let .Some(hidden_arg) = number(args[1]) else { return say(USAGE)? }
+    let .Some(epochs_arg) = number(args[2]) else { return say(USAGE)? }
+    let .Some(rate) = number(args[3]) else { return say(USAGE)? }
+    if epochs_arg < 0.0 || epochs_arg > 1000000.0 {
+        return say(USAGE)?
+    }
+    if hidden_arg < 1.0 || hidden_arg > 1000.0 {
+        return say("Hidden neurons must be 1 to 1000")?
+    }
+    let read: Option<str> = try std.sys.Fs.read_text(args[0])
+    let .Some(text) = read else { return say("Cannot read the file")? }
+    let parsed = try read_items(text)
+    let .Ok(data) = parsed else { return say(BAD_DATA)? }
+
+    let rand = neural.Rand {}
+    let n = neural.Network.new(N_INPUTS, hidden_arg.to_u64(), N_OUTPUTS, mut rand)
+    for _ in 0..epochs_arg.to_u64() {
+        shuffle(mut data, mut rand)
+        for j in 0..data.len() {
+            let item = data.item(j)
+            neural.train(mut n, item[0..N_INPUTS], item[N_INPUTS..ITEM_SIZE], rate)
+        }
+        std.sys.Stdio.write_out(accuracy(mut n, data))?
+    }
+
+    // Show one digit, and what the network makes of it.
+    let shown = if data.len() > 10 { 10 } else { data.len() - 1 }
+    let item = data.item(shown)
+    let s = ""
+    for i in 0..N_INPUTS {
+        s.push(if item[i] < 0.5 { " " } else { "*" })
+        if i % 16 == 15 {
+            s.push("\n")
+        }
+    }
+    neural.predict(mut n, item)
+    let best = argmax(n.output)
+    s.push("Prediction (output from network for the above input):\n")
+    for i in 0..N_OUTPUTS {
+        s.push("$i: ${neural.fixed(n.output[i] * 100.0, 6, 3)} %")
+        if i == best {
+            s.push(" <-- best prediction")
+        }
+        s.push("\n")
+    }
+    std.sys.Stdio.write_out(s)?
+    0
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host } {
+        run() catch { std.sys.IoError { .. } => 1 }
+    }
+}

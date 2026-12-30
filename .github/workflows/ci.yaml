@@ -220,3 +220,19 @@ jobs:
       run: |
         bunzip2 ../semeion.data.bz2
         bats test.bats
+
+  blood:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y bats clang
+
+    - name: Tests
+      working-directory: Blood
+      run: |
+        bunzip2 ../semeion.data.bz2
+        make check
+        bats test.bats
