@@ -19,6 +19,7 @@
 
 🔥 Latest news
 
+- added Goose implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added digit recognition to C ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added Blood implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
 - added ARM64 assembly implementation ([@HorseyofCoursey](https://github.com/HorseyofCoursey))
@@ -317,6 +318,7 @@ This is the current status of the implementations available. We follow a maturit
 | HolyC | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | Blood | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | C | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@dlidstrom](https://github.com/dlidstrom), [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
+| Goose | ⭐️ | ⭐️ | ⭐️ | ⭐️ | ⭐️ | [@HorseyofCoursey](https://github.com/HorseyofCoursey) |
 | F# | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | C++ | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
 | Go | ⭐️ | ⭐️ | ⭐️ | | | [@dlidstrom](https://github.com/dlidstrom) |
