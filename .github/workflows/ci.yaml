@@ -80,7 +80,9 @@ jobs:
 
     - name: Tests
       working-directory: C
-      run: bats test.bats
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
 
   kotlin:
     runs-on: ubuntu-latest
