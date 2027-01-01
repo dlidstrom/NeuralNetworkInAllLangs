@@ -4,8 +4,10 @@ Copyright 2023-2025 Daniel Lidstrom
 */
 
 #include "neural.h"
+#include "semeion.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 uint32_t P = 2147483647;
 uint32_t A = 16807;
@@ -30,7 +32,11 @@ static uint32_t nand(uint32_t i, uint32_t j) { return 1 - and(i, j); }
 
 const int ITERS = 4000;
 
-int main(void) {
+int main(int argc, char **argv) {
+  if (argc > 1 && strcmp(argv[1], "--semeion") == 0) {
+    return semeion_main(argc - 2, argv + 2, Rand);
+  }
+
   Network network = {0};
   network_init(&network, 2, 2, 6, Rand);
   Trainer trainer = {0};
