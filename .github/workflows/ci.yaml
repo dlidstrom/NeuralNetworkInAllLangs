@@ -238,3 +238,17 @@ jobs:
         bunzip2 ../semeion.data.bz2
         make check
         bats test.bats
+
+  goose:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup
+      run: |
+        sudo npm install -g bats
+
+    - name: Tests
+      working-directory: Goose
+      run: |
+        bunzip2 ../semeion.data.bz2
+        bats test.bats
